@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerBuilding — 4 недели</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F2F2F7;
+  --surface: #FFFFFF;
+  --surface2: #F7F7FA;
+  --border: #E5E5EA;
+  --text: #1C1C1E;
+  --text2: #6C6C70;
+  --text3: #AEAEB2;
+
+  --mon: #1A8C35;
+  --mon-dim: #F0FBF3;
+  --mon-border: #C8EDCF;
+
+  --wed: #0055CC;
+  --wed-dim: #F0F6FF;
+  --wed-border: #BDD5FF;
+
+  --fri: #AA5500;
+  --fri-dim: #FFF8F0;
+  --fri-border: #FFE0B0;
+
+  --r: 16px;
+  --f: 'DM Sans', sans-serif;
+  --display: 'Bebas Neue', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--f);
+  min-height: 100vh;
+  padding: 24px 16px 60px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 700px; margin: 0 auto; }
+
+/* Header */
+.header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.header-left {}
+.header-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+.header-title {
+  font-family: var(--display);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+.header-title span {
+  color: #34C759;
+}
+.header-meta {
+  font-size: 12px;
+  color: var(--text3);
+  font-weight: 500;
+  text-align: right;
+  line-height: 1.6;
+}
+
+/* Tabs */
+.week-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.tab {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.tab::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: #34C759;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tab.active::before { opacity: 1; }
+.tab.active { background: #1C1C1E; border-color: #1C1C1E; }
+.tab.active .tab-num { color: #FFF; }
+.tab.active .tab-sub { color: rgba(255,255,255,0.5); }
+.tab-num {
+  font-family: var(--display);
+  font-size: 20px;
+  color: var(--text2);
+  display: block;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+.tab-sub {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  display: block;
+  transition: color 0.2s;
+}
+.tab.active .tab-num { color: var(--text); }
+.tab.active .tab-sub { color: var(--text2); }
+.tab:hover:not(.active) { border-color: var(--text3); }
+
+/* Block label */
+.block-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  margin: 14px 16px 6px;
+}
+.block-strength { background: rgba(255,255,255,0.06); color: var(--text2); }
+.block-volume   { background: rgba(255,255,255,0.06); color: var(--text2); }
+.block-hypertrophy { background: rgba(255,255,255,0.06); color: var(--text2); }
+
+/* Day card */
+.day-card {
+  background: var(--surface);
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+  overflow: hidden;
+  animation: fadeUp 0.28s ease both;
+}
+.day-card:nth-child(2) { animation-delay: 0.07s; }
+.day-card:nth-child(3) { animation-delay: 0.14s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.day-color-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.day-info { flex: 1; }
+.day-name {
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.day-focus {
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 400;
+}
+.day-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+
+/* c-mon */
+.c-mon .day-color-dot { background: var(--mon); }
+.c-mon .day-badge { background: var(--mon-dim); color: var(--mon); border: 1px solid var(--mon-border); }
+.c-mon .block-tag { color: var(--mon); }
+.c-mon .pill-weight { background: var(--mon-dim); color: var(--mon); border: 1px solid var(--mon-border); }
+
+/* c-wed */
+.c-wed .day-color-dot { background: var(--wed); }
+.c-wed .day-badge { background: var(--wed-dim); color: var(--wed); border: 1px solid var(--wed-border); }
+.c-wed .block-tag { color: var(--wed); }
+.c-wed .pill-weight { background: var(--wed-dim); color: var(--wed); border: 1px solid var(--wed-border); }
+
+/* c-fri */
+.c-fri .day-color-dot { background: var(--fri); }
+.c-fri .day-badge { background: var(--fri-dim); color: var(--fri); border: 1px solid var(--fri-border); }
+.c-fri .block-tag { color: var(--fri); }
+.c-fri .pill-weight { background: var(--fri-dim); color: var(--fri); border: 1px solid var(--fri-border); }
+
+/* Block divider */
+.block-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 6px;
+  border-top: 1px solid var(--border);
+}
+.block-divider-icon {
+  font-size: 11px;
+}
+.block-divider-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+.block-divider-rep {
+  font-size: 10px;
+  color: var(--text3);
+  margin-left: auto;
+  font-weight: 500;
+}
+
+/* Exercise row */
+.ex-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.ex-row:last-child { border-bottom: none; }
+.ex-row:hover { background: var(--surface2); }
+
+.ex-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  width: 18px;
+  flex-shrink: 0;
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.ex-main { flex: 1; min-width: 0; }
+.ex-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+.ex-note {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.ex-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+.pill-sets {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pill-weight {
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.no-weight {
+  background: var(--surface2) !important;
+  color: var(--text3) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* Checkbox */
+.ex-check {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface2);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  align-self: center;
+}
+.ex-check:hover { border-color: var(--text3); }
+.ex-check.done {
+  background: #34C759;
+  border-color: #34C759;
+}
+.ex-check.done::after {
+  content: '';
+  width: 6px; height: 10px;
+  border: 2px solid #fff;
+  border-top: none; border-left: none;
+  transform: rotate(45deg) translate(-1px, -1px);
+  display: block;
+}
+.ex-row.done .ex-name {
+  text-decoration: line-through;
+  color: var(--text3);
+}
+
+/* Day done state */
+.day-card.day-done {
+  background: #F5F5F7;
+  border-color: #D8D8DC;
+}
+.day-card.day-done .day-header {
+  opacity: 0.5;
+}
+.day-card.day-done .ex-row {
+  opacity: 0.45;
+}
+.day-card.day-done .block-divider {
+  opacity: 0.4;
+}
+.day-done-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #E8F8ED;
+  border-top: 1px solid #C8EDCF;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1A8C35;
+}
+.day-done-banner-icon {
+  width: 20px; height: 20px;
+  background: #34C759;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.day-done-banner-icon::after {
+  content: '';
+  width: 5px; height: 8px;
+  border: 2px solid #fff;
+  border-top: none; border-left: none;
+  transform: rotate(45deg) translate(-1px, -1px);
+  display: block;
+}
+.day-done-reset {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text3);
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+/* Deload note */
+.deload-note {
+  margin: 0 18px 14px;
+  padding: 10px 14px;
+  background: var(--fri-dim);
+  border-radius: 10px;
+  border: 1px solid var(--fri-border);
+  font-size: 12px;
+  color: var(--fri);
+  font-weight: 500;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 500;
+}
+.legend-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-left">
+      <div class="header-eyebrow">Программа тренировок</div>
+      <div class="header-title">POWER<span>BUILD</span></div>
+    </div>
+    <div class="header-meta">
+      4 недели · 3 дня/нед<br>
+      Сила + Гипертрофия
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#888"></div>Блок A: Сила (3–5 повт)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#888"></div>Блок B: Объём (6–10 повт)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#888"></div>Блок C: Форма (10–15 повт)</div>
+  </div>
+
+  <div class="week-tabs" id="tabs"></div>
+  <div id="content"></div>
+</div>
+
+<script>
+const program = [
+  { week:1, label:"НЕД 1", sublabel:"База", days:[
+    { cls:"c-mon", name:"Понедельник", focus:"Горизонтальный жим · Грудь / Трицепс / Дельты", badge:"Сила", exercises:[
+      { block:"A", blabel:"Сила", brep:"3–5 повт", bicon:"⚡" },
+      {n:1, name:"Становая тяга", sets:"5 × 3", weight:"110 кг", note:"Взрывной подъём, контролируемый опуск"},
+      {n:2, name:"Жим штанги лёжа", sets:"4 × 4", weight:"87–90 кг", note:"Взрывной вверх, пауза на груди"},
+      { block:"B", blabel:"Объём", brep:"6–10 повт", bicon:"💪" },
+      {n:3, name:"Жим гантелей наклонной скамье", sets:"3 × 8", weight:"32–36 кг пара", note:"Верхняя грудь — полная амплитуда"},
+      {n:4, name:"Отжимания на брусьях с весом", sets:"3 × 8", weight:"+10 кг", note:"Грудной акцент — наклон вперёд"},
+      { block:"C", blabel:"Форма", brep:"10–15 повт", bicon:"🔥" },
+      {n:5, name:"Разводка гантелей лёжа", sets:"3 × 12", weight:"16–18 кг", note:"Форма и растяжка груди"},
+      {n:6, name:"Боковые подъёмы гантелей", sets:"3 × 15", weight:"10–12 кг", note:"Средняя дельта — медленно"},
+      {n:7, name:"Подъём ног в висе + скручивания", sets:"3 × 15", weight:"—", note:"Суперсет, пресс"},
+    ]},
+    { cls:"c-wed", name:"Среда", focus:"Вертикальный тяг · Спина / Плечи / Бицепс", badge:"Верх", exercises:[
+      { block:"A", blabel:"Сила", brep:"3–5 повт", bicon:"⚡" },
+      {n:1, name:"Подтягивания с весом", sets:"4 × 5", weight:"+15 кг", note:"Взрывной подъём, медленный опуск"},
+      {n:2, name:"Жим гирь стоя строгий", sets:"4 × 5", weight:"24–28 кг", note:"Без помощи ног, фиксация вверху"},
+      { block:"B", blabel:"Объём", brep:"6–10 повт", bicon:"💪" },
+      {n:3, name:"Тяга штанги в наклоне", sets:"3 × 8", weight:"70–75 кг", note:"V-форма спины — к поясу"},
+      {n:4, name:"Тяга гантели одной рукой", sets:"3 × 8", weight:"30–32 кг", note:"Полная амплитуда, без раскачки"},
+      { block:"C", blabel:"Форма", brep:"10–15 повт", bicon:"🔥" },
+      {n:5, name:"Разводка гантелей стоя (задняя дельта)", sets:"3 × 15", weight:"10 кг", note:"В наклоне — задняя дельта"},
+      {n:6, name:"Сгибание на бицепс (гантели/штанга)", sets:"3 × 12", weight:"14–16 кг", note:"Медленно вниз 3 сек"},
+      {n:7, name:"Французский жим / трицепс блок", sets:"3 × 12", weight:"по ощущ.", note:"Длинная головка трицепса"},
+    ]},
+    { cls:"c-fri", name:"Пятница", focus:"Нижняя тяга · Ноги / Взрыв / Хват", badge:"Взрыв", exercises:[
+      { block:"A", blabel:"Сила", brep:"3–5 повт", bicon:"⚡" },
+      {n:1, name:"Clean штанга", sets:"5 × 3", weight:"60–70 кг", note:"Главный взрыв дня"},
+      {n:2, name:"Присед штанга", sets:"4 × 4", weight:"75–80 кг", note:"Взрывной вверх, параллель"},
+      { block:"B", blabel:"Объём", brep:"6–10 повт", bicon:"💪" },
+      {n:3, name:"Румынская тяга", sets:"3 × 10", weight:"70 кг", note:"Медленно вниз 3 сек — бицепс бедра"},
+      {n:4, name:"Болгарские выпады со штангой", sets:"3 × 8", weight:"40–50 кг", note:"Квадрицепс + ягодицы"},
+      { block:"C", blabel:"Форма", brep:"10–15 повт", bicon:"🔥" },
+      {n:5, name:"Подъём на носки стоя", sets:"4 × 15", weight:"60–70 кг", note:"Медленно — икры"},
+      {n:6, name:"Фермерская прогулка", sets:"4 × 40м", weight:"36–40 кг", note:"Хват в замок"},
+    ]},
+  ]},
+
+  { week:2, label:"НЕД 2", sublabel:"Вариация", days:[
+    { cls:"c-mon", name:"Понедельник", focus:"Горизонтальный жим · Грудь / Трицепс / Дельты", badge:"Сила", exercises:[
+      { block:"A", blabel:"Сила", brep:"3–5 повт", bicon:"⚡" },
+      {n:1, name:"Становая тяга сумо", sets:"5 × 3", weight:"105 кг", note:"Широкая постановка ног"},
+      {n:2, name:"Жим штанги наклонной скамье", sets:"4 × 4", weight:"75–80 кг", note:"Верхняя грудь"},
+      { block:"B", blabel:"Объём", brep:"6–10 повт", bicon:"💪" },
+      {n:3, name:"Жим гантелей лёжа", sets:"3 × 8", weight:"34–38 кг пара", note:"Полная амплитуда"},
+      {n:4, name:"Отжимания на брусьях с весом", sets:"3 × 8", weight:"+15 кг", note:"Грудь + трицепс"},
+      { block:"C", blabel:"Форма", brep:"10–15 повт", bicon:"🔥" },
+      {n:5, name:"Кабельный кроссовер / разводка", sets:"3 × 15", weight:"лёгкий", note:"Насос и детализация груди"},
+      {n:6, name:"Боковые подъёмы в кабеле", sets:"3 × 15", weight:"по ощущ.", note:"Средняя дельта — постоянное натяжение"},
+      {n:7, name:"Скручивания с весом + планка", sets:"3 × 15", weight:"10 кг", note:"Суперсет 45 сек планка"},
+    ]},
+    { cls:"c-wed", name:"Среда", focus:"Вертикальный тяг · Спина / Плечи / Бицепс", badge:"Верх", exercises:[
+      { block:"A", blabel:"Сила", brep:"3–5 повт", bicon:"⚡" },
+      {n:1, name:"Тяга штанги в наклоне", sets:"5 × 4", weight:"75–80 кг", note:"Мощно к поясу"},
+      {n:2, name:"Жим штанги стоя", sets:"4 × 5", weight:"55–60 кг", note:"Строгий, без читинга"},
+      { block:"B", blabel:"Объём", brep:"6–10 повт", bicon:"💪" },
+      {n:3, name:"Тяга верхнего блока широким хватом", sets:"3 × 8", weight:"85–90 кг", note:"Широчайшие — сжимай внизу"},
+      {n:4, name:"Жим гантелей стоя (поочерёдно)", sets:"3 × 8", weight:"22–26 кг", note:"Стабилизация плеча"},
+      { block:"C", blabel:"Форма", brep:"10–15 повт", bicon:"🔥" },
+      {n:5, name:"Тяга гантели в наклоне (задняя дельта)", sets:"3 × 15", weight:"12 кг", note:"Локоть широко"},
+      {n:6, name:"Молотковые сгибания", sets:"3 × 12", weight:"14–16 кг", note:"Брахиалис — толщина рук"},
+      {n:7, name:"Разгибание трицепса в блоке", sets:"3 × 12", weight:"по ощущ.", note:"Полная амплитуда"},
+    ]},
+    { cls:"c-fri", name:"Пятница", focus:"Нижняя тяга · Ноги / Взрыв / Кор", badge:"Взрыв", exercises:[
+      { block:"A", blabel:"Сила", brep:"3–5 повт", bicon:"⚡" },
+      {n:1, name:"Толчок штанги (Push press)", sets:"5 × 3", weight:"65–70 кг", note:"Взрыв ног + плечи"},
+      {n:2, name:"Фронтальный присед", sets:"4 × 4", weight:"60–65 кг", note:"Корпус вертикально"},
+      { block:"B", blabel:"Объём", brep:"6–10 повт", bicon:"💪" },
+      {n:3, name:"Выпады со штангой", sets:"3 × 8", weight:"50–55 кг", note:"Шаг вперёд — колено не за носок"},
+      {n:4, name:"Жим ногами", sets:"3 × 10", weight:"120–140 кг", note:"Полная амплитуда, квадрицепс"},
+      { block:"C", blabel:"Форма", brep:"10–15 повт", bicon:"🔥" },
+      {n:5, name:"Подъём на носки сидя", sets:"4 × 15", weight:"40–50 кг", note:"Камбаловидная мышца"},
+      {n:6, name:"Планка с перетягиванием гири", sets:"3 × 1мин", weight:"18 кг", note:"Не раскачивай таз"},
+    ]},
+  ]},
+
+  { week:3, label:"НЕД 3", sublabel:"Интенсив", days:[
+    { cls:"c-mon", name:"Понедельник", focus:"Горизонтальный жим · Грудь / Трицепс / Дельты", badge:"Сила", exercises:[
+      { block:"A", blabel:"Сила", brep:"3–5 повт", bicon:"⚡" },
+      {n:1, name:"Становая тяга", sets:"6 × 3", weight:"112–115 кг", note:"Прогрессия от нед. 1"},
+      {n:2, name:"Жим штанги лёжа", sets:"5 × 3", weight:"90–92 кг", note:"Добавь 2–3 кг"},
+      { block:"B", blabel:"Объём", brep:"6–10 повт", bicon:"💪" },
+      {n:3, name:"Жим гантелей наклонной скамье", sets:"4 × 8", weight:"36–40 кг пара", note:"Тяжелее чем нед. 1"},
+      {n:4, name:"Отжимания на брусьях с весом", sets:"4 × 8", weight:"+18 кг", note:"Максимум нагрузки"},
+      { block:"C", blabel:"Форма", brep:"10–15 повт", bicon:"🔥" },
+      {n:5, name:"Разводка гантелей лёжа", sets:"3 × 12", weight:"18–20 кг", note:"Чуть тяжелее"},
+      {n:6, name:"Боковые подъёмы / суперсет задняя дельта", sets:"4 × 15", weight:"12 кг", note:"Суперсет без отдыха"},
+      {n:7, name:"Подъём ног в висе + скручивания", sets:"4 × 15", weight:"—", note:"4 подхода"},
+    ]},
+    { cls:"c-wed", name:"Среда", focus:"Вертикальный тяг · Спина / Плечи / Бицепс", badge:"Верх", exercises:[
+      { block:"A", blabel:"Сила", brep:"3–5 повт", bicon:"⚡" },
+      {n:1, name:"Подтягивания с весом", sets:"5 × 5", weight:"+15–18 кг", note:"Прогрессия"},
+      {n:2, name:"Жим гирь стоя строгий", sets:"4 × 5", weight:"28–32 кг", note:"Тяжелее чем нед. 1"},
+      { block:"B", blabel:"Объём", brep:"6–10 повт", bicon:"💪" },
+      {n:3, name:"Тяга верхнего блока к груди", sets:"4 × 8", weight:"90–95 кг", note:"Широкий хват"},
+      {n:4, name:"Тяга гантели одной рукой", sets:"4 × 8", weight:"34–38 кг", note:"Полная амплитуда"},
+      { block:"C", blabel:"Форма", brep:"10–15 повт", bicon:"🔥" },
+      {n:5, name:"Суперсет: задняя дельта + боковые подъёмы", sets:"3 × 15", weight:"12 кг", note:"Без отдыха внутри"},
+      {n:6, name:"Сгибание на бицепс — суперсет молоток", sets:"4 × 12", weight:"по ощущ.", note:"4 подхода — максимум объёма"},
+      {n:7, name:"Французский жим + разгибание в блоке", sets:"4 × 10", weight:"по ощущ.", note:"Суперсет трицепс"},
+    ]},
+    { cls:"c-fri", name:"Пятница", focus:"Нижняя тяга · Ноги / Взрыв / Хват", badge:"Взрыв", exercises:[
+      { block:"A", blabel:"Сила", brep:"3–5 повт", bicon:"⚡" },
+      {n:1, name:"Clean штанга", sets:"6 × 3", weight:"65–72 кг", note:"Прогрессия"},
+      {n:2, name:"Присед штанга", sets:"5 × 3", weight:"80–85 кг", note:"Тяжелее чем нед. 1"},
+      { block:"B", blabel:"Объём", brep:"6–10 повт", bicon:"💪" },
+      {n:3, name:"Румынская тяга", sets:"4 × 8", weight:"75 кг", note:"Медленно вниз 3 сек"},
+      {n:4, name:"Болгарские выпады со штангой", sets:"4 × 8", weight:"50–55 кг", note:"Тяжелее — полный диапазон"},
+      { block:"C", blabel:"Форма", brep:"10–15 повт", bicon:"🔥" },
+      {n:5, name:"Подъём на носки стоя", sets:"4 × 15", weight:"70–75 кг", note:"Пик сжатия 1 сек"},
+      {n:6, name:"Фермерская прогулка", sets:"4 × 40м", weight:"40–44 кг", note:"Тяжелее"},
+    ]},
+  ]},
+
+  { week:4, label:"НЕД 4", sublabel:"Разгрузка", days:[
+    { cls:"c-mon", name:"Понедельник", focus:"Разгрузка · Сила / Грудь / Насос", badge:"Deload", deload:true, exercises:[
+      { block:"A", blabel:"Сила (лёгко)", brep:"5 повт", bicon:"⚡" },
+      {n:1, name:"Становая тяга", sets:"3 × 3", weight:"100 кг", note:"Разгрузка — минус 10%"},
+      {n:2, name:"Жим штанги лёжа", sets:"3 × 5", weight:"80 кг", note:"Лёгче, техника"},
+      { block:"B", blabel:"Объём (умеренно)", brep:"8–10 повт", bicon:"💪" },
+      {n:3, name:"Жим гантелей лёжа", sets:"3 × 10", weight:"28–30 кг пара", note:"Восстановление"},
+      {n:4, name:"Боковые подъёмы гантелей", sets:"3 × 15", weight:"8–10 кг", note:"Лёгкий насос дельты"},
+      { block:"C", blabel:"Насос", brep:"12–15 повт", bicon:"🔥" },
+      {n:5, name:"Кабельный кроссовер / разводка", sets:"3 × 15", weight:"лёгкий", note:"Насос в грудь"},
+      {n:6, name:"Пресс — 3 упражнения", sets:"3 × 15", weight:"—", note:"По самочувствию"},
+    ]},
+    { cls:"c-wed", name:"Среда", focus:"Разгрузка · Спина / Плечи / Руки", badge:"Deload", deload:true, exercises:[
+      { block:"A", blabel:"Сила (лёгко)", brep:"5–8 повт", bicon:"⚡" },
+      {n:1, name:"Подтягивания без веса", sets:"4 × 8", weight:"—", note:"Плавно, техника"},
+      {n:2, name:"Жим гирь стоя", sets:"3 × 8", weight:"20–24 кг", note:"Легче чем обычно"},
+      { block:"B", blabel:"Объём (умеренно)", brep:"10–12 повт", bicon:"💪" },
+      {n:3, name:"Тяга горизонтального блока", sets:"3 × 12", weight:"средний", note:"Сжимай лопатки"},
+      {n:4, name:"Разводка задняя дельта", sets:"3 × 15", weight:"8 кг", note:"Лёгко, качество"},
+      { block:"C", blabel:"Насос", brep:"12–15 повт", bicon:"🔥" },
+      {n:5, name:"Суперсет: бицепс + трицепс", sets:"3 × 12", weight:"лёгкий", note:"Насос, не сила"},
+      {n:6, name:"Боковые подъёмы в кабеле", sets:"3 × 15", weight:"лёгкий", note:"Дельта — восстановление"},
+    ]},
+    { cls:"c-fri", name:"Пятница", focus:"Разгрузка · Ноги / Взрыв / Кор", badge:"Deload", deload:true, exercises:[
+      { block:"A", blabel:"Взрыв (без штанги)", brep:"5 повт", bicon:"⚡" },
+      {n:1, name:"Прыжки на ящик", sets:"5 × 5", weight:"—", note:"Взрыв без штанги"},
+      {n:2, name:"Присед штанга", sets:"3 × 5", weight:"65–70 кг", note:"Лёгко, быстро"},
+      { block:"B", blabel:"Объём (умеренно)", brep:"8–10 повт", bicon:"💪" },
+      {n:3, name:"Взятие гири на грудь (Clean)", sets:"4 × 5", weight:"24–32 кг", note:"Взрыв и техника"},
+      {n:4, name:"Выпады с гантелями", sets:"3 × 10", weight:"20–24 кг пара", note:"Лёгко — ноги"},
+      { block:"C", blabel:"Насос", brep:"12–15 повт", bicon:"🔥" },
+      {n:5, name:"Подъём на носки", sets:"3 × 15", weight:"лёгкий", note:"Икры — восстановление"},
+      {n:6, name:"Фермерская прогулка", sets:"3 × 40м", weight:"32–36 кг", note:"Чуть легче"},
+    ]},
+  ]},
+];
+
+const STORAGE_KEY = 'pb_checked_v1';
+
+let cur = 0;
+
+// Load from localStorage or start fresh
+let checked = {};
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) checked = JSON.parse(saved);
+} catch(e) {}
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checked)); } catch(e) {}
+}
+
+function toggleEx(w, d, e) {
+  if (!checked[w]) checked[w] = {};
+  if (!checked[w][d]) checked[w][d] = {};
+  checked[w][d][e] = !checked[w][d][e];
+  save();
+  render();
+}
+
+function resetDay(w, d) {
+  if (checked[w] && checked[w][d]) checked[w][d] = {};
+  save();
+  render();
+}
+
+function isDayDone(w, d) {
+  const day = program[w].days[d];
+  const exes = day.exercises.filter(e => !e.block);
+  if (!exes.length) return false;
+  return exes.every((_, i) => checked[w] && checked[w][d] && checked[w][d][i]);
+}
+
+function renderBlock(block) {
+  return `<div class="block-divider">
+    <span class="block-divider-icon">${block.bicon}</span>
+    <span class="block-divider-label">Блок ${block.blabel}</span>
+    <span class="block-divider-rep">${block.brep}</span>
+  </div>`;
+}
+
+function renderEx(e, exIdx, w, d) {
+  const noW = e.weight === '—';
+  const isDone = checked[w] && checked[w][d] && checked[w][d][exIdx];
+  return `<div class="ex-row${isDone ? ' done' : ''}">
+    <div class="ex-num">${e.n}</div>
+    <div class="ex-main">
+      <div class="ex-name">${e.name}</div>
+      <div class="ex-note">${e.note}</div>
+    </div>
+    <div class="ex-pills">
+      <span class="pill-sets">${e.sets}</span>
+      <span class="pill-weight${noW ? ' no-weight' : ''}">${e.weight}</span>
+    </div>
+    <div class="ex-check${isDone ? ' done' : ''}" onclick="toggleEx(${w},${d},${exIdx})"></div>
+  </div>`;
+}
+
+function render() {
+  document.getElementById("tabs").innerHTML = program.map((w,i) =>
+    `<button class="tab${i===cur?' active':''}" onclick="setW(${i})">
+      <span class="tab-num">${w.label}</span>
+      <span class="tab-sub">${w.sublabel}</span>
+    </button>`
+  ).join('');
+
+  document.getElementById("content").innerHTML = program[cur].days.map((day, d) => {
+    let exIdx = 0;
+    const rows = day.exercises.map(e => {
+      if (e.block) return renderBlock(e);
+      return renderEx(e, exIdx++, cur, d);
+    }).join('');
+
+    const done = isDayDone(cur, d);
+
+    const deload = day.deload
+      ? `<div class="deload-note">⚡ Неделя разгрузки — веса снижены на 10–15%. Восстановление перед новым циклом.</div>`
+      : '';
+
+    const doneBanner = done
+      ? `<div class="day-done-banner">
+          <div class="day-done-banner-icon"></div>
+          День завершён — отличная работа!
+          <span class="day-done-reset" onclick="resetDay(${cur},${d})">сбросить</span>
+        </div>`
+      : '';
+
+    return `<div class="day-card ${day.cls}${done ? ' day-done' : ''}">
+      <div class="day-header">
+        <div class="day-color-dot"></div>
+        <div class="day-info">
+          <div class="day-name">${day.name}</div>
+          <div class="day-focus">${day.focus}</div>
+        </div>
+        <span class="day-badge">${day.badge}</span>
+      </div>
+      ${rows}
+      ${deload}
+      ${doneBanner}
+    </div>`;
+  }).join('');
+}
+
+function setW(i) { cur = i; render(); }
+render();
+</script>
+</body>
+</html>
